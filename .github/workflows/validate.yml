@@ -1,0 +1,23 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate datasets
+        run: python scripts/validate.py
+      - name: Smoke test the example
+        run: |
+          python examples/check.py --list
+          python examples/check.py dewalt-flexvolt dewalt-20v-max
+          python examples/check.py craftsman-v20 dewalt-20v-max
+          python examples/check.py makita-lxt makita-xgt

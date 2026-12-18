@@ -1,0 +1,147 @@
+{
+  "description": "Whether a battery from one platform runs a tool from another. Direction matters: battery_platform is what you hold, tool_platform is what you want to put it in.",
+  "last_verified": "2026-12-18",
+  "verdicts": {
+    "native": "Same platform. Designed to work.",
+    "one_way": "Works in this direction only. The reverse is not supported.",
+    "not_compatible": "Does not fit or does not work. No manufacturer path.",
+    "adapter_official": "Works through an adapter the manufacturer sells.",
+    "adapter_third_party": "Only through an aftermarket adapter. Unsupported, and it can void warranty or defeat the pack's protection electronics.",
+    "disputed": "Published sources contradict each other. Treat as unresolved until a manufacturer document settles it."
+  },
+  "safety_note": "Third-party adapters bypass the electronic handshake between pack and tool. That handshake is what enforces current limits and thermal cutoff. A high-draw tool on an adapted pack is the common failure case, not the gentle ones people test with.",
+  "pairs": [
+    {
+      "battery_platform": "dewalt-flexvolt",
+      "tool_platform": "dewalt-20v-max",
+      "verdict": "one_way",
+      "confidence": "high",
+      "note": "FLEXVOLT packs step down and run standard 20V MAX tools. DeWalt documents this as backward compatibility across the 18V XR range in Europe."
+    },
+    {
+      "battery_platform": "dewalt-20v-max",
+      "tool_platform": "dewalt-flexvolt",
+      "verdict": "not_compatible",
+      "confidence": "high",
+      "note": "The reverse does not work. DeWalt lists only FLEXVOLT packs for its 60V MAX tools, so a standard pack cannot power them."
+    },
+    {
+      "battery_platform": "dewalt-20v-max",
+      "tool_platform": "dewalt-18v-nicad",
+      "verdict": "adapter_official",
+      "confidence": "high",
+      "adapter": "DCA1820",
+      "note": "Lets a 20V MAX pack run legacy 18V tools. Note the direction — there is no official path for putting an old 18V stem pack into a 20V MAX tool."
+    },
+    {
+      "battery_platform": "dewalt-18v-nicad",
+      "tool_platform": "dewalt-20v-max",
+      "verdict": "not_compatible",
+      "confidence": "high",
+      "note": "Different physical interface. The old stem pack does not seat in a 20V MAX tool."
+    },
+    {
+      "battery_platform": "dewalt-12v-max",
+      "tool_platform": "dewalt-20v-max",
+      "verdict": "not_compatible",
+      "confidence": "high",
+      "note": "Separate compact platform."
+    },
+    {
+      "battery_platform": "milwaukee-m12",
+      "tool_platform": "milwaukee-m18",
+      "verdict": "not_compatible",
+      "confidence": "high",
+      "note": "M12 and M18 share a brand and nothing else mechanically."
+    },
+    {
+      "battery_platform": "milwaukee-m18",
+      "tool_platform": "milwaukee-m12",
+      "verdict": "not_compatible",
+      "confidence": "high"
+    },
+    {
+      "battery_platform": "makita-lxt",
+      "tool_platform": "makita-xgt",
+      "verdict": "disputed",
+      "confidence": "low",
+      "note": "Sources disagree about Makita's ADP10. Some describe it as letting XGT tools run on two LXT packs; others state it is a charging adapter only, for charging LXT packs on an XGT charger. Until a Makita document settles it, assume LXT packs do not power XGT tools.",
+      "conflicting_claims": [
+        "ADP10 allows 40V XGT tools to run on two 18V LXT batteries",
+        "ADP10 is a charging adapter only and does not run XGT tools"
+      ],
+      "resolution_needed": "A citation from Makita's own product documentation."
+    },
+    {
+      "battery_platform": "makita-xgt",
+      "tool_platform": "makita-lxt",
+      "verdict": "not_compatible",
+      "confidence": "high",
+      "note": "Different rails, different voltage, different electronics."
+    },
+    {
+      "battery_platform": "makita-cxt",
+      "tool_platform": "makita-lxt",
+      "verdict": "not_compatible",
+      "confidence": "high"
+    },
+    {
+      "battery_platform": "ryobi-40v",
+      "tool_platform": "ryobi-one-plus",
+      "verdict": "not_compatible",
+      "confidence": "high",
+      "note": "ONE+ backward compatibility is famous but it applies within ONE+ only."
+    },
+    {
+      "battery_platform": "craftsman-v20",
+      "tool_platform": "dewalt-20v-max",
+      "verdict": "not_compatible",
+      "confidence": "high",
+      "note": "Same parent company, same voltage rating, different physical connector. The most frequently assumed compatibility in the category, and it is wrong."
+    },
+    {
+      "battery_platform": "dewalt-20v-max",
+      "tool_platform": "craftsman-v20",
+      "verdict": "not_compatible",
+      "confidence": "high"
+    },
+    {
+      "battery_platform": "makita-lxt",
+      "tool_platform": "dewalt-20v-max",
+      "verdict": "adapter_third_party",
+      "confidence": "medium",
+      "note": "Aftermarket adapters exist. Not supported by either manufacturer."
+    },
+    {
+      "battery_platform": "dewalt-20v-max",
+      "tool_platform": "milwaukee-m18",
+      "verdict": "adapter_third_party",
+      "confidence": "medium",
+      "note": "Aftermarket adapters exist. Not supported by either manufacturer."
+    },
+    {
+      "battery_platform": "milwaukee-m18",
+      "tool_platform": "makita-lxt",
+      "verdict": "adapter_third_party",
+      "confidence": "medium"
+    },
+    {
+      "battery_platform": "ryobi-one-plus",
+      "tool_platform": "dewalt-20v-max",
+      "verdict": "adapter_third_party",
+      "confidence": "medium"
+    },
+    {
+      "battery_platform": "bosch-18v",
+      "tool_platform": "dewalt-20v-max",
+      "verdict": "not_compatible",
+      "confidence": "high"
+    },
+    {
+      "battery_platform": "milwaukee-m18",
+      "tool_platform": "dewalt-20v-max",
+      "verdict": "adapter_third_party",
+      "confidence": "medium"
+    }
+  ]
+}
